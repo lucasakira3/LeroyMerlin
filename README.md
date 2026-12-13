@@ -1,90 +1,70 @@
-# Leroy Merlin — MVP FIAP Challenge 2026
+# Leroy Compass
 
-**App Android para o NEXT:** código React Native + Expo em `mobile/`. Veja [como executar o app](mobile/README.md), [publicar o backend na Vercel](docs/mobile/PUBLICACAO.md) e a [folha de etiquetas com QR](docs/mobile/etiquetas.html).
+Assistente com IA para quem está dentro de uma loja física da Leroy Merlin. O cliente descreve ou fotografa o que procura e descobre em qual corredor está; a equipe da loja acompanha pedidos de ajuda, estoque e clientes em um painel próprio.
 
-Assistente de loja com IA para otimizar a jornada do cliente em lojas físicas da Leroy Merlin. O sistema é dividido em duas frentes: um aplicativo interativo para o **cliente final** (focado em localização, IA e autoatendimento) e um painel de controle completo para o **funcionário da loja**.
+**3º lugar no NEXT 2026, da FIAP.** Projeto acadêmico do FIAP Challenge 2026.
 
----
+[Abrir o site](https://leroy-merlin.vercel.app)
 
-## 🌟 Funcionalidades
+![Página inicial do Leroy Compass](docs/telas/inicio.webp)
 
-### 🛒 Área do Cliente
-Acesse a jornada principal em `/`
-- **Busca semântica** — Encontra produtos por descrição em linguagem natural (ex: "parafuso para madeira molhada").
-- **Busca por imagem** — Fotografe o produto e o sistema identifica e localiza na loja através de IA.
-- **Mapa da loja interativo** — Mapa SVG interativo com corredores e pins animados mostrando localização, preço e estoque em tempo real.
-- **Projeto Guiado** — Descreva o projeto (ex: "quero instalar um chuveiro") e receba uma lista de materiais completa com a localização de cada item.
-- **Timeline do projeto** — Dentro do Projeto Guiado, a IA organiza os materiais em etapas cronológicas (ex: preparo → hidráulica → acabamento → pintura), mostrando a ordem sugerida de execução do projeto.
-- **Tire Dúvidas (Chat com IA)** — Especialista virtual disponível 24h para tirar dúvidas técnicas sobre produtos e materiais.
-- **Botão de Ajuda no Corredor** — Direto na ficha do produto, o cliente avisa um funcionário com um toque — o pedido já chega com o corredor e o produto que ele estava vendo, sem precisar sair procurando alguém pela loja.
-- **Agendamento** — Agende um atendimento presencial com um especialista na loja física.
+## Funcionalidades
 
-### 👔 Painel do Funcionário
-Acesse a área administrativa em `/funcionario/login`
-- **Dashboard Gerencial** — Visão geral com métricas de clientes ativos, alertas de estoque críticos e atividades recentes da loja em tempo real.
-- **Gestão de Clientes** — Tabela detalhada para consulta e controle do status dos clientes e histórico de interações.
-- **Controle de Estoque e Produtos** — Gerenciamento de inventário com botões rápidos de alteração de quantidade, alertas visuais de estoque baixo e adição de novos produtos.
-- **Atendimento de Chamados** — Interface de chat integrada (estilo painel de suporte) para que os funcionários possam assumir e responder rapidamente às dúvidas dos clientes divididos por setores. Também reúne, em tempo real, os pedidos de ajuda enviados pelo Botão de Ajuda no Corredor.
+**Cliente**
 
----
+- Busca por descrição em linguagem natural ("parafuso para madeira molhada") ou por foto
+- Mapa da loja com o corredor, o preço e o estoque de cada produto
+- Projeto Guiado: a partir da reforma desejada, monta a lista de materiais em etapas
+- Chat para dúvidas técnicas, comparador de produtos e calculadora de materiais
+- Pedido de ajuda direto da página do produto e agendamento de visita
 
-## 🚀 Pré-requisitos
+**Equipe da loja**
 
-- [Node.js](https://nodejs.org/) 18 ou superior
-- Chave de API do Google Gemini (gratuita em [aistudio.google.com](https://aistudio.google.com/app/apikey))
+- Painel com métricas, alertas de estoque e atividades recentes
+- Gestão de produtos, clientes e pedidos
+- Atendimento dos chamados abertos pelos clientes
 
----
+**Aplicativo Android**
 
-## 🛠️ Instalação e Execução
+- Busca por texto e câmera, leitura de QR Code e mapa da loja
+- Lista de compras, projetos salvos e calculadora disponíveis sem internet
+
+![Projeto Guiado](docs/telas/projeto-guiado.webp)
+
+## Tecnologias
+
+| Parte | Tecnologias |
+| --- | --- |
+| Web e API | Next.js 16, React 18, TypeScript, Tailwind CSS |
+| Aplicativo | React Native, Expo |
+| Dados | Supabase (PostgreSQL) |
+| IA | Google Gemini: busca semântica, visão computacional e chat |
+| Testes | Vitest |
+
+## Como executar
+
+Requer Node.js 20.9 ou superior e uma chave do [Google Gemini](https://aistudio.google.com/app/apikey).
 
 ```bash
-# 1. Clone o repositório
 git clone https://github.com/lucasakira3/LeroyMerlin.git
 cd LeroyMerlin
-
-# 2. Instale as dependências
 npm install
-
-# 3. Configure as variáveis de ambiente
-cp .env.example .env.local
-# Abra .env.local e substitua "sua_chave_aqui" pela sua chave do Gemini
-
-# 4. Inicie o servidor local
+cp .env.example .env.local   # preencha GEMINI_API_KEY
 npm run dev
 ```
 
-Acesse o sistema no seu navegador:
-- **Área do Cliente:** [http://localhost:3000](http://localhost:3000)
-- **Painel do Funcionário:** [http://localhost:3000/funcionario/login](http://localhost:3000/funcionario/login) (Qualquer e-mail e senha funcionam na simulação do MVP)
+O site abre em http://localhost:3000 e o painel da equipe em http://localhost:3000/funcionario/login. O login exige o Supabase configurado; a senha digitada no primeiro acesso passa a ser a do painel. As demais variáveis estão explicadas em [.env.example](.env.example).
 
----
+| Comando | O que faz |
+| --- | --- |
+| `npm test` | Roda os testes |
+| `npm run build` | Gera a versão de produção |
+| `npm run embeddings` | Recalcula os vetores da busca semântica (consome cota da API) |
 
-## ⚙️ Variáveis de Ambiente
+Para o aplicativo, veja [mobile/README.md](mobile/README.md). Para publicar, veja o [guia de publicação](docs/mobile/PUBLICACAO.md).
 
-| Variável | Descrição |
-|---|---|
-| `GEMINI_API_KEY` | Chave da API do Google Gemini — obter em [aistudio.google.com](https://aistudio.google.com/app/apikey) |
+## Equipe
 
----
+Alan Carlos Bernardes de Lima, Fabrício Alves Magoga, João Vitor Benedet, Lucas Akira Teruya e Pedro Dalmas Batista e Souza.
 
-## 📦 Base de Dados de Produtos
-
-O arquivo `data/produtos.json` (nossa base mockada com ~5000 produtos reais da Leroy Merlin e seus respectivos embeddings pré-computados) pode ser gerado dinamicamente através do script abaixo.
-
-```bash
-# Gerar embeddings para os produtos (requer GEMINI_API_KEY configurada)
-# Atenção: Esta ação consome cota da API (cerca de 5000 requisições consecutivas)
-npm run embeddings
-```
-
-> **Nota:** Enquanto os embeddings de IA não estiverem gerados localmente no seu projeto, a busca semântica irá operar de forma estática via fallback por texto simples.
-
----
-
-## 💻 Stack Tecnológica
-
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
-- **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
-- **Estilização:** [Tailwind CSS](https://tailwindcss.com/)
-- **Ícones:** [Lucide React](https://lucide.dev/)
-- **Inteligência Artificial:** [Google Gemini API](https://ai.google.dev/) — Responsável pela busca semântica, visão computacional e sistema de chat especialista.
+Projeto sem vínculo comercial com a Leroy Merlin. Preços e estoque são demonstrativos.
